@@ -5,7 +5,9 @@
 
 **Author:** Bhumika Sood ([@bhumikasood05](https://github.com/bhumikasood05))  
 **Program:** Auspify Technologies UI/UX Development Internship — Task 6 (Advanced)  
-**Date:** December 2026
+**Date:** December 2026  
+**Live Deployment (Vercel):** [careernest-theta.vercel.app](https://careernest-theta.vercel.app)  
+**GitHub Repository:** `https://github.com/bhumikasood05/CareerNest` *(push pending repository creation)*
 
 ---
 
@@ -35,6 +37,7 @@ Every phase of the UX & product design workflow is documented in [`docs/`](./doc
 | [04 — Branding & Design System](./docs/04-design-system.md) | Calm SaaS tokens, Light/Dark palettes, typography scale, spacing, responsive breakpoints, accessibility |
 | [05 — Architecture & Roadmap](./docs/05-architecture-and-roadmap.md) | Folder structure, backend-ready repository layer, v1.0 → v2.0 roadmap |
 | [06 — Portfolio & Resume Kit](./docs/06-portfolio-and-resume.md) | Resume bullet points, presentation outline, interview talking points, GitHub topics |
+| [07 — Wireframes & Design Deliverables](./docs/07-wireframes-and-design-deliverables.md) | Desktop/mobile low-fidelity wireframes, high-fidelity specs & Task 6 traceability matrix |
 
 ---
 
