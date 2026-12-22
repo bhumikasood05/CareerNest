@@ -26,7 +26,7 @@ import { Modal } from '../components/ui/Modal';
 import { APPLICATION_STATUSES, SKILL_CATEGORIES } from '../data/seedData';
 import { formatDate } from '../utils/careerUtils';
 
-const DONUT_COLORS = ['#94a3b8', '#0ea5e9', '#8b5cf6', '#f59e0b', '#14b8a6', '#f43f5e'];
+const DONUT_COLORS = ['#a8a29e', '#0284c7', '#6d28d9', '#d96b27', '#0f5c47', '#d93046'];
 
 function ChartTip({ active, payload }) {
   if (!active || !payload?.length) return null;

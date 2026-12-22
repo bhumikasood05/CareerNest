@@ -34,12 +34,12 @@ import {
 import { APPLICATION_STATUSES, DAYS_OF_WEEK } from '../data/seedData';
 
 const STAGE_COLORS = {
-  Saved: '#94a3b8',
-  Applied: '#0ea5e9',
-  Assessment: '#8b5cf6',
-  Interview: '#f59e0b',
-  Offer: '#14b8a6',
-  Rejected: '#f43f5e',
+  Saved: '#a8a29e',
+  Applied: '#0284c7',
+  Assessment: '#6d28d9',
+  Interview: '#d96b27',
+  Offer: '#0f5c47',
+  Rejected: '#d93046',
 };
 
 function CustomChartTooltip({ active, payload, label, suffix = '' }) {
@@ -92,40 +92,40 @@ export function DashboardPage() {
 
   return (
     <div className="stack-lg">
-      {/* Premium Hero Banner */}
-      <section className="hero-banner" aria-label="Welcome summary">
-        <div style={{ maxWidth: 620 }}>
+      {/* Signature Obsidian Bento Hero */}
+      <section className="bento-hero" aria-label="Welcome summary">
+        <div style={{ maxWidth: 620, position: 'relative', zIndex: 1 }}>
           <div className="hero-eyebrow">
             <Sparkles size={12} />
             {todayLabel} · Auspify Task 6 Case Study
           </div>
-          <h1 style={{ fontSize: '1.78rem', fontWeight: 800, lineHeight: 1.18 }}>
+          <h1>
             {greeting}, {firstName}
           </h1>
-          <p className="text-sm text-muted" style={{ marginTop: 6 }}>
+          <p className="text-sm" style={{ marginTop: 8 }}>
             Target role:{' '}
-            <strong style={{ color: 'var(--color-text)' }}>{workspace.profile.targetRole}</strong>
+            <strong style={{ color: '#ffffff' }}>{workspace.profile.targetRole}</strong>
             {' · '}
             {metrics.interviewsCount > 0
               ? `${metrics.interviewsCount} active interview${metrics.interviewsCount === 1 ? '' : 's'} in motion.`
               : 'Stay consistent with applications and daily skill blocks.'}
           </p>
-          <div className="row-wrap" style={{ marginTop: 16 }}>
-            <Link to="/internships" className="btn btn-primary btn-sm">
+          <div className="row-wrap" style={{ marginTop: 18 }}>
+            <Link to="/internships" className="btn btn-hero-primary btn-sm">
               <Briefcase size={15} />
               Manage Pipeline
             </Link>
-            <Link to="/planner" className="btn btn-secondary btn-sm">
+            <Link to="/planner" className="btn btn-hero-ghost btn-sm">
               <CalendarClock size={15} />
               Plan Week
             </Link>
-            <Link to="/progress" className="btn btn-ghost btn-sm">
+            <Link to="/progress" className="btn btn-hero-ghost btn-sm">
               Analytics <ArrowRight size={14} />
             </Link>
           </div>
         </div>
-        <Link to="/progress" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <ReadinessRing value={metrics.readinessScore} size={108} stroke={9} />
+        <Link to="/progress" style={{ display: 'flex', alignItems: 'center', gap: 14, position: 'relative', zIndex: 1 }}>
+          <ReadinessRing value={metrics.readinessScore} size={112} stroke={9} />
         </Link>
       </section>
 

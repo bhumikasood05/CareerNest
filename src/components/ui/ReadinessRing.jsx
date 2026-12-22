@@ -14,8 +14,8 @@ export function ReadinessRing({ value = 0, size = 104, stroke = 9 }) {
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
         <defs>
           <linearGradient id="cnRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#6366f1" />
-            <stop offset="100%" stopColor="#14b8a6" />
+            <stop offset="0%" stopColor="#34d399" />
+            <stop offset="100%" stopColor="#fb923c" />
           </linearGradient>
         </defs>
         <circle
@@ -23,7 +23,7 @@ export function ReadinessRing({ value = 0, size = 104, stroke = 9 }) {
           cy={size / 2}
           r={radius}
           fill="none"
-          stroke="var(--color-surface-subtle)"
+          stroke="rgba(255,255,255,0.14)"
           strokeWidth={stroke}
         />
         <circle
