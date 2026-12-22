@@ -16,6 +16,7 @@ import { useToast } from '../components/ui/ToastProvider';
 import { Modal } from '../components/ui/Modal';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { EmptyState } from '../components/ui/EmptyState';
+import { CompanyAvatar } from '../components/ui/CompanyAvatar';
 import { APPLICATION_STATUSES } from '../data/seedData';
 import {
   exportApplicationsCSV,
@@ -255,8 +256,13 @@ export function InternshipsPage() {
                   return (
                     <tr key={app.id}>
                       <td>
-                        <div className="font-semibold">{app.company}</div>
-                        <div className="text-xs text-subtle">{app.role}</div>
+                        <div className="row" style={{ gap: 11 }}>
+                          <CompanyAvatar name={app.company} size={34} />
+                          <div>
+                            <div className="font-semibold">{app.company}</div>
+                            <div className="text-xs text-subtle">{app.role}</div>
+                          </div>
+                        </div>
                       </td>
                       <td>
                         <select
@@ -357,11 +363,14 @@ export function InternshipsPage() {
                   const dl = getDeadlineMeta(app.deadline);
                   return (
                     <div key={app.id} className="kanban-card">
-                      <div>
-                        <div className="font-semibold" style={{ fontSize: '0.88rem' }}>
-                          {app.company}
+                      <div className="row" style={{ gap: 9 }}>
+                        <CompanyAvatar name={app.company} size={30} />
+                        <div style={{ minWidth: 0 }}>
+                          <div className="font-semibold truncate" style={{ fontSize: '0.88rem' }}>
+                            {app.company}
+                          </div>
+                          <div className="text-xs text-subtle truncate">{app.role}</div>
                         </div>
-                        <div className="text-xs text-subtle">{app.role}</div>
                       </div>
                       <div className="row-wrap" style={{ gap: 6 }}>
                         <StatusBadge tone="neutral">{app.workMode}</StatusBadge>

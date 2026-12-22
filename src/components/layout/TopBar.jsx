@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, Moon, Sun, Plus } from 'lucide-react';
+import { Menu, Moon, Sun, Plus, Search } from 'lucide-react';
 import { useCareer } from '../../context/CareerContext';
 import { getInitials } from '../../utils/careerUtils';
 
@@ -13,7 +13,7 @@ const ROUTE_META = {
   '/settings': { title: 'Settings', subtitle: 'Theme, study targets & data backup' },
 };
 
-export function TopBar({ onMenuClick }) {
+export function TopBar({ onMenuClick, onOpenCommand }) {
   const { pathname } = useLocation();
   const { workspace, actions } = useCareer();
   const meta = ROUTE_META[pathname] || ROUTE_META['/'];
@@ -37,6 +37,18 @@ export function TopBar({ onMenuClick }) {
       </div>
 
       <div className="topbar-right">
+        <button
+          type="button"
+          className="cmd-trigger"
+          onClick={onOpenCommand}
+          aria-label="Open quick jump command palette"
+        >
+          <span className="row" style={{ gap: 7 }}>
+            <Search size={14} />
+            <span className="cmd-trigger-text">Quick jump...</span>
+          </span>
+          <kbd className="kbd">Ctrl K</kbd>
+        </button>
         <Link to="/internships" className="btn btn-primary btn-sm">
           <Plus size={15} />
           <span className="avatar-name-hide">Track Role</span>

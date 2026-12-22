@@ -26,7 +26,7 @@ const SECONDARY_LINKS = [
 ];
 
 export function Sidebar({ isOpen, onClose }) {
-  const { workspace } = useCareer();
+  const { workspace, metrics } = useCareer();
 
   const getBadge = (key) => {
     if (key === 'applications') return workspace.applications.length;
@@ -85,7 +85,24 @@ export function Sidebar({ isOpen, onClose }) {
           })}
         </nav>
 
-        <div className="sidebar-nav-bottom">
+        <NavLink to="/progress" onClick={onClose} className="sidebar-readiness">
+          <div className="row-between">
+            <span className="text-xs font-semibold" style={{ color: 'var(--color-primary)' }}>
+              Career Readiness
+            </span>
+            <span className="mono text-xs font-semibold" style={{ color: 'var(--color-text)' }}>
+              {metrics.readinessScore}%
+            </span>
+          </div>
+          <div className="progress-track" style={{ height: 6 }}>
+            <div className="progress-fill teal" style={{ width: `${metrics.readinessScore}%` }} />
+          </div>
+          <span className="text-xs text-subtle">
+            {metrics.offersCount > 0 ? `${metrics.offersCount} offer landed · Keep going!` : 'View full breakdown →'}
+          </span>
+        </NavLink>
+
+        <div className="sidebar-nav-bottom" style={{ marginTop: 0 }}>
           <div className="sidebar-section-label" style={{ paddingTop: 4 }}>
             Account
           </div>

@@ -24,6 +24,8 @@ import { useCareer } from '../context/CareerContext';
 import { StatCard } from '../components/ui/StatCard';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { EmptyState } from '../components/ui/EmptyState';
+import { ReadinessRing } from '../components/ui/ReadinessRing';
+import { CompanyAvatar } from '../components/ui/CompanyAvatar';
 import {
   getDeadlineMeta,
   getStatusTone,
@@ -80,29 +82,52 @@ export function DashboardPage() {
   const focusTasks = workspace.tasks.slice(0, 5);
   const weeklyGoal = Number(workspace.preferences?.weeklyStudyGoalHours) || 14;
   const goalPct = Math.min(100, Math.round((metrics.completedHours / weeklyGoal) * 100));
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const todayLabel = new Date().toLocaleDateString('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'short',
+  });
 
   return (
     <div className="stack-lg">
-      <div className="page-header">
-        <div>
-          <h1>Welcome back, {firstName}</h1>
-          <p>
-            Target role: <strong style={{ color: 'var(--color-text)' }}>{workspace.profile.targetRole}</strong>
+      {/* Premium Hero Banner */}
+      <section className="hero-banner" aria-label="Welcome summary">
+        <div style={{ maxWidth: 620 }}>
+          <div className="hero-eyebrow">
+            <Sparkles size={12} />
+            {todayLabel} · Auspify Task 6 Case Study
+          </div>
+          <h1 style={{ fontSize: '1.78rem', fontWeight: 800, lineHeight: 1.18 }}>
+            {greeting}, {firstName}
+          </h1>
+          <p className="text-sm text-muted" style={{ marginTop: 6 }}>
+            Target role:{' '}
+            <strong style={{ color: 'var(--color-text)' }}>{workspace.profile.targetRole}</strong>
             {' · '}
-            Career readiness at <strong>{metrics.readinessScore}%</strong>
+            {metrics.interviewsCount > 0
+              ? `${metrics.interviewsCount} active interview${metrics.interviewsCount === 1 ? '' : 's'} in motion.`
+              : 'Stay consistent with applications and daily skill blocks.'}
           </p>
+          <div className="row-wrap" style={{ marginTop: 16 }}>
+            <Link to="/internships" className="btn btn-primary btn-sm">
+              <Briefcase size={15} />
+              Manage Pipeline
+            </Link>
+            <Link to="/planner" className="btn btn-secondary btn-sm">
+              <CalendarClock size={15} />
+              Plan Week
+            </Link>
+            <Link to="/progress" className="btn btn-ghost btn-sm">
+              Analytics <ArrowRight size={14} />
+            </Link>
+          </div>
         </div>
-        <div className="row-wrap">
-          <Link to="/planner" className="btn btn-secondary">
-            <CalendarClock size={16} />
-            Plan Week
-          </Link>
-          <Link to="/internships" className="btn btn-primary">
-            <Briefcase size={16} />
-            Manage Pipeline
-          </Link>
-        </div>
-      </div>
+        <Link to="/progress" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+          <ReadinessRing value={metrics.readinessScore} size={108} stroke={9} />
+        </Link>
+      </section>
 
       {/* KPI Cards */}
       <section className="grid-4" aria-label="Key career metrics">
@@ -250,10 +275,13 @@ export function DashboardPage() {
                 const deadline = getDeadlineMeta(app.deadline);
                 return (
                   <div key={app.id} className="list-row">
-                    <div style={{ minWidth: 0 }}>
-                      <div className="font-semibold truncate">{app.role}</div>
-                      <div className="text-xs text-subtle truncate">
-                        {app.company} · {app.workMode}
+                    <div className="row" style={{ minWidth: 0, gap: 11 }}>
+                      <CompanyAvatar name={app.company} size={34} />
+                      <div style={{ minWidth: 0 }}>
+                        <div className="font-semibold truncate">{app.role}</div>
+                        <div className="text-xs text-subtle truncate">
+                          {app.company} · {app.workMode}
+                        </div>
                       </div>
                     </div>
                     <div className="row" style={{ gap: 8, flexShrink: 0 }}>
