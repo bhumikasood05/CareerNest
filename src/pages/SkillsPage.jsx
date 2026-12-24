@@ -8,12 +8,15 @@ import {
   Circle,
   Pencil,
   Trash2,
+  Target,
+  Award,
 } from 'lucide-react';
 import { useCareer } from '../context/CareerContext';
 import { useToast } from '../components/ui/ToastProvider';
 import { Modal } from '../components/ui/Modal';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { EmptyState } from '../components/ui/EmptyState';
+import { ReadinessRing } from '../components/ui/ReadinessRing';
 import { SKILL_CATEGORIES } from '../data/seedData';
 
 const EMPTY_SKILL = {
@@ -24,8 +27,16 @@ const EMPTY_SKILL = {
   resourceUrl: '',
 };
 
+const CAT_STYLE = {
+  Frontend: { color: '#0f5c47', badge: 'teal', grad: 'linear-gradient(90deg, #0f5c47, #10b981)' },
+  Backend: { color: '#0369a1', badge: 'sky', grad: 'linear-gradient(90deg, #0369a1, #38bdf8)' },
+  'CS Fundamentals': { color: '#b45309', badge: 'amber', grad: 'linear-gradient(90deg, #b45309, #f59e0b)' },
+  'Design & UX': { color: '#5b3fa6', badge: 'violet', grad: 'linear-gradient(90deg, #5b3fa6, #a78bfa)' },
+  'Career & Soft Skills': { color: '#b42336', badge: 'rose', grad: 'linear-gradient(90deg, #b42336, #fb7185)' },
+};
+
 export function SkillsPage() {
-  const { workspace, actions } = useCareer();
+  const { workspace, metrics, actions } = useCareer();
   const { showToast } = useToast();
 
   const [category, setCategory] = useState('All');
@@ -90,31 +101,67 @@ export function SkillsPage() {
     [workspace.skills, category]
   );
 
+  const totalMilestones = workspace.skills.reduce((sum, s) => sum + s.milestones.length, 0);
+  const doneMilestones = workspace.skills.reduce(
+    (sum, s) => sum + s.milestones.filter((m) => m.done).length,
+    0
+  );
+  const onTargetCount = workspace.skills.filter((s) => s.proficiency >= s.target).length;
+
   return (
     <div className="stack-lg">
-      <div className="page-header">
-        <div>
+      {/* Showcase Header Banner */}
+      <section className="bento-hero" aria-label="Skill mastery summary">
+        <div style={{ maxWidth: 560, position: 'relative', zIndex: 1 }}>
+          <div className="hero-eyebrow">
+            <Sparkles size={12} />
+            Skill Matrix &amp; Roadmaps
+          </div>
           <h1>Skill Development</h1>
-          <p>Connect target role requirements to concrete learning milestones and mastery levels.</p>
+          <p className="text-sm" style={{ marginTop: 8 }}>
+            Map every target role requirement to concrete milestones, live proficiency sliders, and curated resources.
+          </p>
+          <div className="row-wrap" style={{ marginTop: 18 }}>
+            <button type="button" className="btn btn-hero-primary btn-sm" onClick={openCreate}>
+              <Plus size={15} />
+              Add Target Skill
+            </button>
+            <span className="badge" style={{ background: 'rgba(255,255,255,0.1)', color: '#f4f2ec', borderColor: 'rgba(255,255,255,0.18)', padding: '6px 11px' }}>
+              <Target size={13} /> {doneMilestones}/{totalMilestones} milestones done
+            </span>
+            <span className="badge" style={{ background: 'rgba(52,211,153,0.16)', color: '#6ee7b7', borderColor: 'rgba(110,231,183,0.3)', padding: '6px 11px' }}>
+              <Award size={13} /> {onTargetCount} on target
+            </span>
+          </div>
         </div>
-        <button type="button" className="btn btn-primary" onClick={openCreate}>
-          <Plus size={16} />
-          Add Skill
-        </button>
-      </div>
+        <div style={{ position: 'relative', zIndex: 1 }}>
+          <ReadinessRing value={metrics.avgSkillProficiency} size={108} stroke={9} />
+        </div>
+      </section>
 
       {/* Category Filter */}
-      <div className="chip-row">
-        {['All', ...SKILL_CATEGORIES].map((cat) => (
-          <button
-            key={cat}
-            type="button"
-            className={`chip ${category === cat ? 'active' : ''}`}
-            onClick={() => setCategory(cat)}
-          >
-            {cat}
-          </button>
-        ))}
+      <div className="card card-compact row-between">
+        <div className="chip-row">
+          {['All', ...SKILL_CATEGORIES].map((cat) => {
+            const count =
+              cat === 'All'
+                ? workspace.skills.length
+                : workspace.skills.filter((s) => s.category === cat).length;
+            return (
+              <button
+                key={cat}
+                type="button"
+                className={`chip ${category === cat ? 'active' : ''}`}
+                onClick={() => setCategory(cat)}
+              >
+                {cat} <span style={{ opacity: 0.7, marginLeft: 3 }}>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+        <span className="text-xs text-subtle font-medium">
+          Drag sliders to update live mastery
+        </span>
       </div>
 
       {filtered.length === 0 ? (
@@ -133,17 +180,31 @@ export function SkillsPage() {
       ) : (
         <div className="grid-2">
           {filtered.map((skill) => {
+            const style = CAT_STYLE[skill.category] || CAT_STYLE.Frontend;
             const doneCount = skill.milestones.filter((m) => m.done).length;
             const totalCount = skill.milestones.length;
+            const reached = skill.proficiency >= skill.target;
+            const gap = Math.max(0, skill.target - skill.proficiency);
+
             return (
-              <div key={skill.id} className="card card-hover stack">
-                <div className="row-between" style={{ alignItems: 'flex-start' }}>
-                  <div>
-                    <StatusBadge tone="indigo">{skill.category}</StatusBadge>
-                    <h2 className="card-title" style={{ marginTop: 8, fontSize: '1.08rem' }}>
+              <article key={skill.id} className="card card-hover skill-card">
+                <span className="skill-card-stripe" style={{ background: style.grad }} />
+
+                <div className="row-between" style={{ alignItems: 'flex-start', paddingTop: 4 }}>
+                  <div className="stack-sm" style={{ gap: 6 }}>
+                    <div className="row-wrap" style={{ gap: 6 }}>
+                      <StatusBadge tone={style.badge}>{skill.category}</StatusBadge>
+                      {reached ? (
+                        <StatusBadge tone="teal">Target reached</StatusBadge>
+                      ) : (
+                        <StatusBadge tone="neutral">{gap}% to target</StatusBadge>
+                      )}
+                    </div>
+                    <h2 className="card-title" style={{ fontSize: '1.18rem' }}>
                       {skill.name}
                     </h2>
                   </div>
+
                   <div className="row" style={{ gap: 2 }}>
                     {skill.resourceUrl && (
                       <a
@@ -152,6 +213,7 @@ export function SkillsPage() {
                         rel="noreferrer"
                         className="btn-icon"
                         aria-label={`Open resource for ${skill.name}`}
+                        title="Open learning resource"
                       >
                         <ExternalLink size={15} />
                       </a>
@@ -179,38 +241,52 @@ export function SkillsPage() {
                   </div>
                 </div>
 
-                {/* Proficiency slider + progress bar */}
-                <div className="stack-sm">
-                  <div className="row-between text-xs">
-                    <span className="text-muted font-medium">Current Proficiency</span>
-                    <span className="mono font-semibold">
-                      {skill.proficiency}% <span className="text-subtle">/ target {skill.target}%</span>
+                {/* Tactile Mastery Bar & Custom Slider */}
+                <div
+                  style={{
+                    background: 'var(--color-surface-hover)',
+                    border: '1px solid var(--color-border)',
+                    borderRadius: 12,
+                    padding: '13px 14px',
+                  }}
+                  className="stack-sm"
+                >
+                  <div className="row-between">
+                    <span className="text-xs font-semibold text-muted">Proficiency Level</span>
+                    <span className="mono font-semibold" style={{ fontSize: '0.92rem', color: style.color }}>
+                      {skill.proficiency}%{' '}
+                      <span className="text-subtle" style={{ fontSize: '0.75rem', fontWeight: 500 }}>
+                        / goal {skill.target}%
+                      </span>
                     </span>
                   </div>
                   <div className="progress-track progress-track-lg">
                     <div
-                      className={`progress-fill ${skill.proficiency >= skill.target ? 'teal' : ''}`}
-                      style={{ width: `${skill.proficiency}%` }}
+                      className="progress-fill"
+                      style={{ width: `${skill.proficiency}%`, background: style.grad }}
                     />
                   </div>
                   <input
                     type="range"
                     min="0"
                     max="100"
+                    className="cn-slider"
                     value={skill.proficiency}
                     onChange={(e) =>
                       actions.updateSkill(skill.id, { proficiency: Number(e.target.value) })
                     }
                     aria-label={`Adjust proficiency for ${skill.name}`}
-                    style={{ width: '100%', accentColor: 'var(--color-primary)', cursor: 'pointer' }}
                   />
                 </div>
 
-                {/* Milestones */}
-                <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 12 }} className="stack-sm">
+                {/* Styled Milestones */}
+                <div className="stack-sm">
                   <div className="row-between">
-                    <span className="text-xs font-semibold text-subtle">
-                      MILESTONES ({doneCount}/{totalCount})
+                    <span className="text-xs font-semibold text-subtle" style={{ letterSpacing: '0.06em' }}>
+                      MILESTONES
+                    </span>
+                    <span className="mono text-xs font-semibold text-muted">
+                      {doneCount}/{totalCount}
                     </span>
                   </div>
                   {skill.milestones.map((m) => (
@@ -218,21 +294,15 @@ export function SkillsPage() {
                       key={m.id}
                       type="button"
                       onClick={() => actions.toggleSkillMilestone(skill.id, m.id)}
-                      className="row"
-                      style={{
-                        background: 'transparent',
-                        border: 'none',
-                        padding: '4px 0',
-                        textAlign: 'left',
-                      }}
+                      className={`skill-milestone-btn ${m.done ? 'done' : ''}`}
                     >
                       {m.done ? (
-                        <CheckCircle2 size={16} color="var(--color-teal)" style={{ flexShrink: 0 }} />
+                        <CheckCircle2 size={17} color="var(--color-teal)" style={{ flexShrink: 0 }} />
                       ) : (
-                        <Circle size={16} color="var(--color-border-strong)" style={{ flexShrink: 0 }} />
+                        <Circle size={17} color="var(--color-border-strong)" style={{ flexShrink: 0 }} />
                       )}
                       <span
-                        className="text-sm"
+                        className="text-sm font-medium"
                         style={{
                           textDecoration: m.done ? 'line-through' : 'none',
                           color: m.done ? 'var(--color-text-subtle)' : 'var(--color-text)',
@@ -247,8 +317,8 @@ export function SkillsPage() {
                     <input
                       type="text"
                       className="form-input"
-                      placeholder="Add a milestone..."
-                      style={{ padding: '7px 10px', fontSize: '0.8rem' }}
+                      placeholder="Add a learning milestone..."
+                      style={{ padding: '8px 12px', fontSize: '0.8rem' }}
                       value={milestoneInputs[skill.id] || ''}
                       onChange={(e) =>
                         setMilestoneInputs((prev) => ({ ...prev, [skill.id]: e.target.value }))
@@ -262,14 +332,14 @@ export function SkillsPage() {
                     />
                     <button
                       type="button"
-                      className="btn btn-secondary btn-sm"
+                      className="btn btn-primary btn-sm"
                       onClick={() => handleAddMilestone(skill.id)}
                     >
                       Add
                     </button>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

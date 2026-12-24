@@ -149,84 +149,87 @@ export function PlannerPage() {
       </div>
 
       {/* Tasks List */}
-      <div className="card">
+      <div className="stack-sm" style={{ gap: 10 }}>
         {filtered.length === 0 ? (
-          <EmptyState
-            icon={CalendarClock}
-            title="No study goals scheduled"
-            description="Add a focused learning task for this day so your weekly plan stays achievable."
-            action={
-              <button type="button" className="btn btn-primary btn-sm" onClick={openCreate}>
-                <Plus size={14} /> Add Study Goal
-              </button>
-            }
-          />
+          <div className="card">
+            <EmptyState
+              icon={CalendarClock}
+              title="No study goals scheduled"
+              description="Add a focused learning task for this day so your weekly plan stays achievable."
+              action={
+                <button type="button" className="btn btn-primary btn-sm" onClick={openCreate}>
+                  <Plus size={14} /> Add Study Goal
+                </button>
+              }
+            />
+          </div>
         ) : (
-          <div>
-            {filtered.map((task) => (
-              <div key={task.id} className="list-row">
+          filtered.map((task) => (
+            <div
+              key={task.id}
+              className={`task-card-row priority-${task.priority} ${task.completed ? 'is-done' : ''}`}
+            >
+              <button
+                type="button"
+                onClick={() => actions.toggleTask(task.id)}
+                className="row"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  padding: 0,
+                  textAlign: 'left',
+                  flex: 1,
+                  minWidth: 0,
+                }}
+              >
+                {task.completed ? (
+                  <CheckCircle2 size={20} color="var(--color-teal)" style={{ flexShrink: 0 }} />
+                ) : (
+                  <Circle size={20} color="var(--color-border-strong)" style={{ flexShrink: 0 }} />
+                )}
+                <div style={{ minWidth: 0 }}>
+                  <div
+                    className="font-semibold"
+                    style={{
+                      textDecoration: task.completed ? 'line-through' : 'none',
+                      color: task.completed ? 'var(--color-text-subtle)' : 'var(--color-text)',
+                    }}
+                  >
+                    {task.title}
+                  </div>
+                  <div className="row-wrap text-xs text-subtle" style={{ marginTop: 4 }}>
+                    <StatusBadge tone="neutral">{task.day}</StatusBadge>
+                    <span>{task.hours}h block</span>
+                    <span>·</span>
+                    <span>{task.category}</span>
+                  </div>
+                </div>
+              </button>
+              <div className="row" style={{ gap: 6, flexShrink: 0 }}>
+                <StatusBadge tone={getPriorityTone(task.priority)}>{task.priority}</StatusBadge>
                 <button
                   type="button"
-                  onClick={() => actions.toggleTask(task.id)}
-                  className="row"
-                  style={{
-                    background: 'transparent',
-                    border: 'none',
-                    padding: 0,
-                    textAlign: 'left',
-                    flex: 1,
-                    minWidth: 0,
-                  }}
+                  className="btn-icon"
+                  onClick={() => openEdit(task)}
+                  aria-label={`Edit ${task.title}`}
                 >
-                  {task.completed ? (
-                    <CheckCircle2 size={20} color="var(--color-teal)" style={{ flexShrink: 0 }} />
-                  ) : (
-                    <Circle size={20} color="var(--color-border-strong)" style={{ flexShrink: 0 }} />
-                  )}
-                  <div style={{ minWidth: 0 }}>
-                    <div
-                      className="font-semibold"
-                      style={{
-                        textDecoration: task.completed ? 'line-through' : 'none',
-                        color: task.completed ? 'var(--color-text-subtle)' : 'var(--color-text)',
-                      }}
-                    >
-                      {task.title}
-                    </div>
-                    <div className="row-wrap text-xs text-subtle" style={{ marginTop: 3 }}>
-                      <StatusBadge tone="neutral">{task.day}</StatusBadge>
-                      <span>{task.hours}h block</span>
-                      <span>·</span>
-                      <span>{task.category}</span>
-                    </div>
-                  </div>
+                  <Pencil size={15} />
                 </button>
-                <div className="row" style={{ gap: 6, flexShrink: 0 }}>
-                  <StatusBadge tone={getPriorityTone(task.priority)}>{task.priority}</StatusBadge>
-                  <button
-                    type="button"
-                    className="btn-icon"
-                    onClick={() => openEdit(task)}
-                    aria-label={`Edit ${task.title}`}
-                  >
-                    <Pencil size={15} />
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-icon"
-                    onClick={() => {
-                      actions.deleteTask(task.id);
-                      showToast('Removed study goal', 'info');
-                    }}
-                    aria-label={`Delete ${task.title}`}
-                    style={{ color: 'var(--color-rose)' }}
-                  >
-                    <Trash2 size={15} />
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className="btn-icon"
+                  onClick={() => {
+                    actions.deleteTask(task.id);
+                    showToast('Removed study goal', 'info');
+                  }}
+                  aria-label={`Delete ${task.title}`}
+                  style={{ color: 'var(--color-rose)' }}
+                >
+                  <Trash2 size={15} />
+                </button>
               </div>
-            ))}
-          </div>
+            </div>
+          ))
         )}
       </div>
 
