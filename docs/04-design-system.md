@@ -1,7 +1,8 @@
-# 04 — Branding & Design System
+# 04 — Branding & Design System (v3 Final)
 
 > **Project:** CareerNest — *Your Career. Your Growth. Your Future.*  
-> **Design Direction:** Premium SaaS · Minimal · Modern · Elegant · Student-Friendly  
+> **Design Direction:** Warm Editorial SaaS · Minimal · Tactile · Student-Friendly  
+> **Inspired by:** Linear, Cal.com, Notion & modern design-led product studios
 
 ---
 
@@ -9,93 +10,59 @@
 
 | Trait | Meaning in UI |
 | :--- | :--- |
-| **Calm** | Generous whitespace, muted neutrals, zero aggressive pop-ups or visual clutter. |
-| **Structured** | Clear card grids, disciplined alignment, scannable typography, predictable actions. |
-| **Encouraging** | Positive progress indicators, actionable empty states, warm microcopy without cheesy gamification. |
-| **Professional** | Commercial-grade SaaS polish suitable for recruiters, placement cells, and portfolio reviews. |
-
-**Brand Voice:** Clear, concise, respectful, action-oriented.  
-*Example:* "3 deadlines this week" instead of "OMG hurry up!"
+| **Calm & Warm** | Warm alabaster paper canvas with subtle dot-grid texture instead of sterile admin blue. |
+| **High-Contrast** | Deep obsidian focal Bento hero cards & active navigation pills anchor visual hierarchy. |
+| **Tactile** | Custom range sliders, inner card highlights, smooth hover lifts, and animated SVG Readiness Rings. |
+| **Professional** | Commercial-grade SaaS craft including a `Ctrl+K` Command Palette and full Light/Dark parity. |
 
 ---
 
-## 2. Color System
-
-Designed with high contrast (WCAG AA compliant for body and interactive text) across both **Light** and **Dark** modes.
+## 2. Color System (WCAG AA Mindful)
 
 ### Light Mode Tokens (`:root`)
 
 | Token | Hex | Usage |
 | :--- | :--- | :--- |
-| `--color-bg` | `#F8FAFC` | Primary app canvas |
-| `--color-surface` | `#FFFFFF` | Cards, sidebar, modals, top bar |
-| `--color-surface-subtle` | `#F1F5F9` | Hover surfaces, table headers, input fills |
-| `--color-border` | `#E2E8F0` | Structural borders & dividers |
-| `--color-text` | `#0F172A` | Primary headings and body copy |
-| `--color-text-muted` | `#475569` | Secondary copy and descriptions |
-| `--color-text-subtle` | `#64748B` | Captions, metadata, placeholders |
-| `--color-primary` | `#4338CA` | Primary CTAs, active nav, key accents |
-| `--color-primary-hover` | `#3730A3` | Button hover state |
-| `--color-primary-soft` | `#EEF2FF` | Active nav pill, accent badge tint |
-| `--color-teal` | `#0D9488` | Positive growth, offers, completed goals |
-| `--color-teal-soft` | `#F0FDFA` | Success badge tint |
-| `--color-amber` | `#D97706` | Assessments, upcoming deadlines |
-| `--color-amber-soft` | `#FFFBEB` | Warning badge tint |
-| `--color-rose` | `#E11D48` | Rejected status, overdue deadlines, destructive actions |
-| `--color-rose-soft` | `#FFF1F2` | Danger badge tint |
+| `--color-bg` | `#F6F4EF` | Primary warm alabaster canvas (with subtle dot-grid texture) |
+| `--color-sidebar` | `#EEEBE4` | Architectural warm-stone navigation rail |
+| `--color-surface` | `#FFFFFF` | Elevated cards, modals, command palette |
+| `--color-border` | `#E5E1D8` | Hairline stone borders & dividers |
+| `--color-text` | `#141413` | Deep obsidian headings & primary ink |
+| `--color-text-muted` | `#524E48` | Secondary descriptions & labels |
+| `--color-text-subtle` | `#78726A` | Metadata, hints, captions |
+| `--color-primary` | `#0F5C47` | Signature **Forest Emerald** accent & progress |
+| `--color-amber-solid` | `#D96B27` | Signature **Terracotta** highlight & interviews |
+| `--color-rose-solid` | `#D93046` | High-priority alerts, overdue deadlines, destructive actions |
+| `--color-sky` | `#0369A1` | Applied stage & Backend skill category |
+| `--color-violet` | `#5B3FA6` | Assessment stage & Design/UX skill category |
 
 ### Dark Mode Tokens (`[data-theme="dark"]`)
-Deep slate surfaces (`#0B1120` canvas, `#111827` surface, `#1E293B` subtle, `#283548` border) paired with brightened Indigo (`#818CF8`), Teal (`#2DD4BF`), Amber (`#FBBF24`), and Rose (`#FB7185`) accents so contrast stays crisp during late-night study sessions.
+Obsidian charcoal canvas (`#10100F`), sidebar (`#141413`), graphite surfaces (`#1A1A18`), hairline borders (`#2C2B27`), luminous mint emerald (`#34D399`), and warm amber (`#FB923C`).
 
 ---
 
 ## 3. Typography
 
-- **Display / Headings:** `Plus Jakarta Sans` (Weights: 600, 700, 800)
-- **Body / UI Controls / Data:** `Inter` (Weights: 400, 500, 600)
-- **Monospace / Numeric Data Badges:** `JetBrains Mono` (Weights: 500)
-
-| Role | Size | Weight | Line Height |
-| :--- | :--- | :--- | :--- |
-| Page Title | `1.65rem` (26px) | 700 | 1.2 |
-| Section Heading | `1.125rem` (18px) | 600 | 1.3 |
-| Card Title | `0.95rem` (15px) | 600 | 1.35 |
-| KPI Value | `1.85rem` (30px) | 700 | 1.1 |
-| Body Text | `0.875rem` (14px) | 400 | 1.55 |
-| Small / Meta | `0.78rem` (12.5px) | 500 | 1.4 |
-| Badge / Label | `0.72rem` (11.5px) | 600 | 1.2 |
+- **Display / Headings:** `Bricolage Grotesque` (Weights: 600, 700, 800; tight `-0.03em` tracking)
+- **Body / UI Controls:** `Inter` (Weights: 400, 500, 600, 700)
+- **Tabular KPIs / Shortcuts / Data:** `JetBrains Mono` (Weights: 500, 600)
 
 ---
 
-## 4. Spacing, Radii & Elevation
+## 4. Signature Components
 
-- **Spacing Scale:** `4px` base (`4, 8, 12, 16, 20, 24, 32, 40, 48`)
-- **Border Radii:** `--radius-sm: 8px`, `--radius-md: 12px`, `--radius-lg: 16px`, `--radius-pill: 9999px`
-- **Elevation:** Flat-first with crisp `1px` borders; subtle layered shadows only on hovered cards, dropdowns, and modals (`--shadow-sm`, `--shadow-md`, `--shadow-lg`).
-
----
-
-## 5. Responsive Breakpoints
-
-- **Desktop (`>= 1024px`):** Fixed 256px sidebar, multi-column KPI and analytics grids.
-- **Tablet (`768px – 1023px`):** Collapsible sidebar drawer, 2-column grids.
-- **Mobile (`< 768px`):** Slide-over navigation drawer, single-column stacked cards, horizontally scrollable Kanban board and tables, touch-friendly 40px+ buttons.
+- **Obsidian Bento Hero:** Dark emerald-lit focal card pairing contextual greeting, primary CTAs, and an animated **SVG Readiness Ring** (`src/components/ui/ReadinessRing.jsx`).
+- **Command Palette (`Ctrl+K` / `Cmd+K`):** Instant jump to any route, application, skill, or theme toggle (`src/components/ui/CommandPalette.jsx`).
+- **Company Monogram Avatars:** Deterministic gradient initials across Dashboard, List, and Kanban views (`src/components/ui/CompanyAvatar.jsx`).
+- **Custom Tactile Sliders:** Styled emerald-ring range sliders replacing native browser inputs on `/skills` (`src/styles/components.css`).
+- **Priority Task Cards:** Color-coded left border strips for instant scannability on `/planner`.
+- **Responsive Shell:** Fixed desktop sidebar (248px) collapsing to a smooth slide-over drawer on mobile (`<= 900px`).
 
 ---
 
-## 6. Core Component Inventory
+## 5. Accessibility Standards
 
-- **Layout:** `AppShell`, `Sidebar`, `TopBar`, `PageHeader`
-- **Feedback & States:** `StatusBadge`, `ToastProvider` (notifications), `EmptyState`, `ConfirmDialog`
-- **Overlays:** `Modal` (accessible keyboard `Escape` + backdrop close + scroll lock)
-- **Data Display:** `StatCard`, `ProgressBar`, Recharts themed tooltips
-- **Inputs:** Styled text inputs, selects, textareas, checkboxes, toggles, range sliders, React Hook Form validation messages
-
----
-
-## 7. Accessibility Standards
-
-- Semantic HTML landmarks (`<nav>`, `<aside>`, `<main>`, `<header>`, `<button>`)
-- Visible keyboard `:focus-visible` outlines using `--color-primary`
-- Accessible `aria-label` attributes on icon-only controls
-- Color is never the sole indicator of status (every badge combines color + text label)
+- Semantic landmarks (`<aside>`, `<nav>`, `<header>`, `<main>`, `<article>`)
+- Visible keyboard `:focus-visible` outlines and full `Escape` key modal/palette closing
+- `aria-label` attributes on icon buttons, sliders, and switches
+- Status badges always pair color with clear text labels

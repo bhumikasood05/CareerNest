@@ -242,6 +242,7 @@ export function CareerProvider({ children }) {
   );
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useCareer() {
   const ctx = useContext(CareerContext);
   if (!ctx) throw new Error('useCareer must be used inside CareerProvider');
