@@ -15,6 +15,20 @@
 
 Students preparing for internships and campus placements often juggle 4–5 disconnected tools — job portals, spreadsheets, note apps, calendars, and course playlists. **CareerNest** unifies the entire journey inside one calm, structured, commercial-grade SaaS workspace.
 
+---
+
+## Frontend Preview
+
+| Overview Dashboard | Internship Tracker (List & Kanban) |
+| :---: | :---: |
+| ![CareerNest Overview Dashboard](./docs/screenshots/dashboard.png) | ![CareerNest Internship Tracker](./docs/screenshots/internships.png) |
+
+| Skill Development Hub | Career Progress & Analytics |
+| :---: | :---: |
+| ![CareerNest Skill Development](./docs/screenshots/skills.png) | ![CareerNest Career Progress](./docs/screenshots/progress.png) |
+
+---
+
 ### Core Modules
 - **Overview Dashboard** — Live KPI cards, Application Pipeline Breakdown chart, Weekly Study Momentum chart, Upcoming Deadlines, and Focus Tasks.
 - **Internship Tracker** — Full CRUD with React Hook Form validation, dual **Table / List** and **Kanban Board** views, search, status/work-mode filters, deadline countdown badges, and **CSV export**.
