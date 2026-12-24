@@ -7,7 +7,7 @@
 **Program:** Auspify Technologies UI/UX Development Internship — Task 6 (Advanced)  
 **Date:** December 2026  
 **Live Deployment (Vercel):** [careernest-theta.vercel.app](https://careernest-theta.vercel.app)  
-**GitHub Repository:** `https://github.com/bhumikasood05/CareerNest` *(push pending repository creation)*
+**GitHub Repository:** [github.com/bhumikasood05/CareerNest](https://github.com/bhumikasood05/CareerNest)
 
 ---
 
